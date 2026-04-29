@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caso Aperto — Il Regalo Segreto</title>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1008;
+    --paper: #f5ede0;
+    --paper2: #ede0cc;
+    --stamp-red: #8b1a1a;
+    --stamp-blue: #1a3a6b;
+    --gold: #b8860b;
+    --fade: #7a6a55;
+    --country-brown: #6b3a1f;
+    --country-tan: #c9a96e;
+    --country-green: #4a6741;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Courier Prime', monospace;
+    min-height: 100vh;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(26,16,8,0.04) 28px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  /* ── COUNTRY BANNER ── */
+  .country-banner {
+    background: var(--country-brown);
+    color: var(--country-tan);
+    text-align: center;
+    padding: 10px 20px;
+    font-family: 'Special Elite', cursive;
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    border-bottom: 3px solid var(--country-tan);
+    position: relative;
+    overflow: hidden;
+  }
+  .country-banner::before,
+  .country-banner::after {
+    content: '🤠 🎸 🌾 🐎 👢 🎶 🧺 ';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    opacity: 0.5;
+  }
+  .country-banner::before { left: 10px; }
+  .country-banner::after { right: 10px; }
+
+  /* ── COUNTRY RIBBON ── */
+  .country-ribbon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 20px;
+    background: repeating-linear-gradient(
+      45deg,
+      var(--country-brown),
+      var(--country-brown) 10px,
+      #7a4020 10px,
+      #7a4020 20px
+    );
+    color: var(--country-tan);
+    font-family: 'Special Elite', cursive;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--country-tan);
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 20px;
+  }
+
+  /* ── SECTION ── */
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.6s ease; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ── DOSSIER CARD ── */
+  .dossier {
+    background: var(--paper2);
+    border: 1px solid rgba(26,16,8,0.2);
+    border-top: 4px solid var(--stamp-red);
+    border-radius: 2px;
+    padding: 32px;
+    box-shadow: 4px 4px 0 rgba(26,16,8,0.08), 8px 8px 20px rgba(26,16,8,0.06);
+    position: relative;
+    margin-bottom: 24px;
+  }
+
+  .dossier::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent, transparent 19px,
+      rgba(26,16,8,0.015) 20px
+    );
+    pointer-events: none;
+    border-radius: 2px;
+  }
+
+  /* ── CLASSIFICATION STAMP ── */
+  .stamp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .stamp-badge {
+    font-family: 'Special Elite', cursive;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--stamp-red);
+    border: 2px solid var(--stamp-red);
+    padding: 4px 10px;
+    opacity: 0.85;
+    transform: rotate(-1.5deg);
+    display: inline-block;
+  }
+  .case-label {
+    font-family: 'Special Elite', cursive;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: var(--fade);
+  }
+
+  /* ── COVER PAGE ── */
+  .cover {
+    text-align: center;
+    padding: 60px 20px 40px;
+  }
+  .cover-emblem {
+    font-size: 3.5rem;
+    margin-bottom: 16px;
+    filter: sepia(0.4);
+  }
+  .cover-title {
+    font-family: 'Special Elite', cursive;
+    font-size: 2rem;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+  .cover-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--fade);
+    margin-bottom: 32px;
+  }
+
+  .op-code {
+    display: inline-block;
+    border: 2px solid var(--stamp-red);
+    color: var(--stamp-red);
+    font-family: 'Special Elite', cursive;
+    font-size: 1.4rem;
+    letter-spacing: 8px;
+    padding: 10px 28px;
+    margin-bottom: 8px;
+    transform: rotate(-0.5deg);
+  }
+  .op-sub {
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    color: var(--fade);
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  .meta-block {
+    background: rgba(26,16,8,0.04);
+    border-left: 3px solid var(--stamp-blue);
+    padding: 16px 20px;
+    text-align: left;
+    margin: 0 auto 32px;
+    max-width: 480px;
+  }
+  .meta-block p {
+    font-size: 0.85rem;
+    line-height: 2;
+    color: var(--ink);
+  }
+  .meta-block strong { color: var(--stamp-blue); }
+
+  .body-text {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+
+  .warning-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+  }
+  .warning-list li {
+    font-size: 0.85rem;
+    padding: 6px 0 6px 20px;
+    position: relative;
+    color: var(--fade);
+    border-bottom: 1px dashed rgba(26,16,8,0.1);
+  }
+  .warning-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--stamp-red);
+  }
+
+  .outcome-box {
+    background: rgba(139,26,26,0.06);
+    border: 1px solid rgba(139,26,26,0.2);
+    padding: 16px 20px;
+    margin-top: 20px;
+    font-size: 0.85rem;
+    line-height: 1.8;
+  }
+
+  .signatures {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px dashed rgba(26,16,8,0.2);
+  }
+  .sig {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--fade);
+  }
+  .sig-name {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  /* ── COUNTRY THEME BADGE ── */
+  .country-theme-badge {
+    background: var(--country-brown);
+    color: var(--country-tan);
+    font-family: 'Special Elite', cursive;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+    border: 1px solid var(--country-tan);
+  }
+
+  /* ── CIPHER TABLE ── */
+  .cipher-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 0.9rem;
+  }
+  .cipher-table th {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 8px 14px;
+    text-align: center;
+    font-family: 'Special Elite', cursive;
+    letter-spacing: 2px;
+    font-size: 0.75rem;
+  }
+  .cipher-table td {
+    padding: 10px 14px;
+    text-align: center;
+    border: 1px solid rgba(26,16,8,0.15);
+    font-size: 1rem;
+  }
+  .cipher-table tr:nth-child(even) td { background: rgba(26,16,8,0.03); }
+
+  /* ── SEQUENCE ── */
+  .sequence-display {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 24px 0;
+  }
+  .seq-cell {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 14px;
+    font-size: 1.5rem;
+    border-radius: 2px;
+    min-width: 52px;
+    text-align: center;
+    box-shadow: 2px 2px 0 rgba(26,16,8,0.3);
+  }
+
+  /* ── EMOJI GRID (caso 5) ── */
+  .emoji-scatter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    margin: 24px 0;
+    font-size: 2rem;
+  }
+
+  /* ── INPUT / BUTTON ── */
+  .input-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  input[type="text"] {
+    flex: 1;
+    min-width: 160px;
+    padding: 10px 16px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    font-family: 'Courier Prime', monospace;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input[type="text"]:focus { border-color: var(--stamp-red); }
+
+  .btn {
+    padding: 10px 24px;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    font-family: 'Special Elite', cursive;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn:hover { background: var(--stamp-red); }
+  .btn:active { transform: scale(0.97); }
+  .btn-country {
+    background: var(--country-brown);
+    color: var(--country-tan);
+    border: 1px solid var(--country-tan);
+  }
+  .btn-country:hover { background: #7a4020; }
+
+  /* ── SUCCESS BOX ── */
+  .success-box {
+    display: none;
+    background: rgba(74,103,65,0.1);
+    border: 1px solid var(--country-green);
+    border-left: 4px solid var(--country-green);
+    padding: 20px;
+    margin-top: 20px;
+    animation: fadeIn 0.5s ease;
+  }
+  .success-box.show { display: block; }
+  .success-box h3 {
+    font-family: 'Special Elite', cursive;
+    color: var(--country-green);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+  .success-box p { font-size: 0.9rem; line-height: 1.8; }
+  .success-btn {
+    margin-top: 16px;
+    display: inline-block;
+    padding: 10px 24px;
+    background: var(--country-green);
+    color: var(--paper);
+    font-family: 'Special Elite', cursive;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border: none;
+    text-transform: uppercase;
+  }
+  .success-btn:hover { opacity: 0.85; }
+
+  .error-msg {
+    display: none;
+    color: var(--stamp-red);
+    font-size: 0.8rem;
+    margin-top: 10px;
+    letter-spacing: 1px;
+  }
+  .error-msg.show { display: block; }
+
+  /* ── CHECKBOX GROUP ── */
+  .check-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+  }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 2px solid rgba(26,16,8,0.15);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    user-select: none;
+    font-size: 0.9rem;
+  }
+  .check-item:hover { border-color: var(--ink); }
+  .check-item.selected { border-color: var(--ink); background: rgba(26,16,8,0.06); }
+  .check-item input { display: none; }
+
+  /* ── PROGRESS ── */
+  .progress-bar {
+    height: 3px;
+    background: rgba(26,16,8,0.1);
+    border-radius: 2px;
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--stamp-red);
+    transition: width 0.6s ease;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    margin-bottom: 24px;
+  }
+  .section-header h2 {
+    font-family: 'Special Elite', cursive;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+  .section-header p {
+    font-size: 0.8rem;
+    color: var(--fade);
+    letter-spacing: 1px;
+  }
+
+  /* ── QR ── */
+  .qr-block {
+    text-align: center;
+    margin: 28px 0;
+  }
+  .qr-block img {
+    border: 8px solid var(--ink);
+    display: inline-block;
+  }
+  .qr-label {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: var(--fade);
+    margin-top: 10px;
+    text-transform: uppercase;
+  }
+
+  /* ── FINAL REVEAL ── */
+  .final-section { text-align: center; padding: 40px 0; }
+  .final-section h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+  }
+  .final-section h1 em { color: var(--stamp-red); font-style: italic; }
+
+  .gift-card {
+    background: var(--paper2);
+    border: 2px solid var(--country-brown);
+    border-radius: 4px;
+    padding: 28px;
+    margin: 16px 0;
+    text-align: left;
+    box-shadow: 4px 4px 0 rgba(107,58,31,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+  .gift-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--country-brown), var(--country-tan), var(--country-brown));
+  }
+  .gift-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+  .gift-title {
+    font-family: 'Special Elite', cursive;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    color: var(--country-brown);
+    margin-bottom: 6px;
+  }
+  .gift-desc { font-size: 0.9rem; line-height: 1.8; color: var(--ink); }
+
+  .finale-note {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--fade);
+    line-height: 1.9;
+    margin: 28px 0;
+  }
+  .heart-row { font-size: 1.5rem; margin: 16px 0; letter-spacing: 8px; }
+  .birthday-stamp {
+    display: inline-block;
+    border: 3px double var(--stamp-red);
+    color: var(--stamp-red);
+    font-family: 'Special Elite', cursive;
+    font-size: 1.5rem;
+    padding: 12px 32px;
+    letter-spacing: 4px;
+    transform: rotate(-1deg);
+    margin: 20px 0;
+  }
+
+  /* ── SCRATCH CARD ── */
+  .scratch-section {
+    margin: 28px 0;
+  }
+  .scratch-hint {
+    background: rgba(107,58,31,0.08);
+    border: 1px dashed var(--country-brown);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    font-size: 0.88rem;
+    line-height: 1.8;
+  }
+  .scratch-hint strong { color: var(--country-brown); }
+  
+  .song-clue {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 4px;
+    padding: 18px 22px;
+    margin: 16px 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+  .song-icon { font-size: 2rem; flex-shrink: 0; }
+  .song-meta { flex: 1; }
+  .song-title { font-family: 'Special Elite', cursive; font-size: 1rem; letter-spacing: 1px; margin-bottom: 4px; }
+  .song-artist { color: var(--country-tan); font-size: 0.8rem; letter-spacing: 2px; }
+  .song-hint-text { font-size: 0.78rem; color: rgba(245,237,224,0.6); margin-top: 6px; font-style: italic; }
+
+  .scratch-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: crosshair;
+    touch-action: none;
+    box-shadow: 0 4px 20px rgba(26,16,8,0.2);
+  }
+  .scratch-content {
+    background: linear-gradient(135deg, var(--country-brown), #7a4020, var(--country-brown));
+    padding: 32px 24px;
+    text-align: center;
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--country-tan);
+    font-family: 'Special Elite', cursive;
+  }
+  .scratch-content .reward-icon { font-size: 2.8rem; margin-bottom: 10px; }
+  .scratch-content .reward-title { font-size: 1.1rem; letter-spacing: 3px; margin-bottom: 6px; }
+  .scratch-content .reward-sub { font-size: 0.8rem; letter-spacing: 1px; color: rgba(201,169,110,0.8); line-height: 1.6; }
+  canvas {
+    position: relative;
+    display: block;
+    width: 100%;
+    border-radius: 4px;
+  }
+  .scratch-label {
+    text-align: center;
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    color: var(--fade);
+    text-transform: uppercase;
+    margin-top: 10px;
+  }
+  .scratch-revealed {
+    display: none;
+    text-align: center;
+    padding: 24px;
+    background: linear-gradient(135deg, rgba(107,58,31,0.08), rgba(201,169,110,0.15));
+    border: 2px solid var(--country-tan);
+    border-radius: 4px;
+    margin-top: 12px;
+  }
+  .scratch-revealed.show { display: block; animation: fadeIn 0.6s ease; }
+  .scratch-revealed .gift-icon { font-size: 2.5rem; display: block; margin-bottom: 10px; }
+  .scratch-revealed .gift-title { font-family: 'Special Elite', cursive; font-size: 1.2rem; letter-spacing: 2px; color: var(--country-brown); margin-bottom: 8px; }
+  .scratch-revealed .gift-desc { font-size: 0.9rem; line-height: 1.8; }
+
+  /* ── REPORT ── */
+  .report-area {
+    width: 100%;
+    min-height: 120px;
+    border: 2px solid var(--ink);
+    padding: 14px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.9rem;
+    background: var(--paper);
+    resize: vertical;
+    outline: none;
+  }
+  .report-area:focus { border-color: var(--stamp-red); }
+
+  /* ── TRANSMIT ── */
+  .transmit-box {
+    display: none;
+    text-align: center;
+    padding: 40px;
+  }
+  .transmit-box.show { display: block; animation: fadeIn 0.5s ease; }
+  .transmit-icon { font-size: 3rem; margin-bottom: 16px; }
+  .transmit-box h3 {
+    font-family: 'Special Elite', cursive;
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+
+  hr.dashed { border: none; border-top: 1px dashed rgba(26,16,8,0.2); margin: 24px 0; }
+
+  @media (max-width: 480px) {
+    .dossier { padding: 22px 18px; }
+    .cover-title { font-size: 1.5rem; }
+    .check-group { grid-template-columns: 1fr 1fr; }
+    .input-group { flex-direction: column; }
+    input[type="text"], .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+
+
+<div class="container">
+
+  <!-- ════════ COPERTINA ════════ -->
+  <section class="section active" id="s0">
+    <div class="cover">
+      <div class="cover-emblem">🏛️</div>
+      <div class="cover-title">Caso Aperto</div>
+      <div class="cover-subtitle">Il Regalo Segreto</div>
+      <div class="op-code">ITA-26</div>
+      <div class="op-sub">Operazione Riservata — Unità di Investigazione Speciale</div>
+
+      <div class="meta-block">
+        <p><strong>A:</strong> Agente LAURA</p>
+        <p><strong>Oggetto:</strong> Attivazione protocollo operativo — Codice ITA-26</p>
+        <p><strong>Riferimento:</strong> Attività di rilevamento in territorio urbano</p>
+        <p><strong>Data attivazione:</strong> 03/05/2026</p>
+      </div>
+
+      <div class="dossier">
+        <p class="body-text">Agente Laura,</p>
+        <p class="body-text">la presente attiva il protocollo ITA-26. Il tuo incarico consiste nel seguire una serie di tracce e segnalazioni disseminate sul territorio. Durante l'operazione riceverai indizi criptici sotto forma di simboli, codici e messaggi registrati: tutti i materiali inclusi sono parte integrante dell'indagine.</p>
+        <p class="body-text">Non sappiamo ancora cosa troverai alla fine. Lo scoprirai tu stessa, decodificando ogni livello.</p>
+
+        <p class="body-text" style="font-size:0.85rem;color:var(--fade)"><strong>Avvertenze:</strong></p>
+        <ul class="warning-list">
+          <li>Mantieni riservatezza sul contenuto dei dossier.</li>
+          <li>Non intraprendere azioni che possano mettere a rischio te o terzi.</li>
+          <li>Il materiale incluso è riservato e non diffondibile; eventuali modifiche logistiche saranno gestite dall'organizzazione privata responsabile.</li>
+        </ul>
+
+        <div class="outcome-box">
+          <strong>Esito atteso:</strong><br>
+          Completamento della sequenza di decodifica entro le ore 18:00 del 03/05/2026, con esito finale che determinerà la fase operativa successiva (segnalazioni e scelte).
+          <br><br>
+          <em>Il tempo scorre, Agente. Ogni simbolo nasconde una chiave.</em>
+        </div>
+
+        <div class="signatures">
+          <div class="sig"><div class="sig-name">Alexia White</div>Direttrice Operativa</div>
+          <div class="sig"><div class="sig-name">Katerine Blue</div>Analista Senior</div>
+          <div class="sig"><div class="sig-name">Natasha Black</div>Coordinatrice di Campo</div>
+        </div>
+      </div>
+
+      <button class="btn" onclick="go('s1')">Apri il caso →</button>
+    </div>
+  </section>
+
+  <!-- ════════ CASO 1 ════════ -->
+  <section class="section" id="s1">
+    <div class="progress-bar"><div class="progress-fill" style="width:20%"></div></div>
+    <div class="stamp-top">
+      <span class="stamp-badge">📁 Caso 1 di 5</span>
+      <span class="case-label">Livello Classificato</span>
+    </div>
+    <div class="dossier">
+      <div class="section-header">
+        <h2>Il Luogo del Primo Indizio</h2>
+        <p>📁 Dossier #1 — Trasmissione intercettata</p>
+      </div>
+      <p class="body-text">Un informatore ha lasciato questo messaggio prima di sparire nel nulla. Ogni lettera è stata sostituita con il suo valore numerico nell'alfabeto (A=1, B=2 … Z=26).</p>
+      <p class="body-text">Decifra il nome del tipo di locale:</p>
+
+      <table class="cipher-table">
+        <thead><tr><th>Pos. 1</th><th>Pos. 2</th><th>Pos. 3</th><th>Pos. 4</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>2</strong> <small style="color:var(--fade)">A</small></td>
+            <td><strong>1</strong> <small style="color:var(--fade)">B</small></td>
+            <td><strong>18</strong> <small style="color:var(--fade)">C</small></td>
+            <td style="color:var(--fade)">—</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="body-text" style="font-size:0.82rem;color:var(--fade)">La quarta cella è vuota. Cosa si ottiene decifrando le prime tre?</p>
+
+      <div class="input-group">
+        <input type="text" id="i1" placeholder="Inserisci (3 lettere)…" maxlength="10">
+        <button class="btn" onclick="check1()">Verifica →</button>
+      </div>
+      <div class="error-msg" id="e1">⚠ Risposta errata. Riprova, Agente.</div>
+
+      <div class="success-box" id="ok1">
+        <h3>✅ Trasmissione confermata</h3>
+        <p>Esatto, Agente. Il locale è un <strong>BAR</strong>. Le coordinate sono state acquisite. Procedi alla fase successiva per individuare ulteriori dettagli.</p>
+        <button class="success-btn" onclick="go('s2')">Procedi al Livello 2 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ CASO 2 ════════ -->
+  <section class="section" id="s2">
+    <div class="progress-bar"><div class="progress-fill" style="width:40%"></div></div>
+    <div class="stamp-top">
+      <span class="stamp-badge">📁 Caso 2 di 5</span>
+      <span class="case-label">Livello Riservato</span>
+    </div>
+    <div class="dossier">
+      <div class="section-header">
+        <h2>Il Cifrario delle Frequenze</h2>
+        <p>📁 Dossier #2 — Archivio intercettato</p>
+      </div>
+      <p class="body-text">Negli archivi è stata trovata questa tabella di frequenze trasmesse ogni domenica da una fonte anonima. <strong>Solo i numeri che si ripetono esattamente 3 volte in tutta la griglia formano il codice.</strong></p>
+
+      <table class="cipher-table">
+        <thead><tr><th>Settimana</th><th>15:00</th><th>16:00</th><th>17:00</th><th>18:00</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>7</td><td>3</td><td>9</td><td>5</td></tr>
+          <tr><td>2</td><td>3</td><td>8</td><td>4</td><td>7</td></tr>
+          <tr><td>3</td><td>5</td><td>9</td><td>3</td><td>2</td></tr>
+          <tr><td>4</td><td>9</td><td>5</td><td>7</td><td>1</td></tr>
+          <tr><td>5</td><td>2</td><td>7</td><td>8</td><td>3</td></tr>
+        </tbody>
+      </table>
+
+      <p class="body-text" style="font-size:0.82rem;color:var(--fade)">Trova i numeri con frequenza esatta = 3. Sommali. Il risultato è il codice.</p>
+
+      <div class="input-group">
+        <input type="text" id="i2" placeholder="Codice numerico…" maxlength="6">
+        <button class="btn" onclick="check2()">Verifica →</button>
+      </div>
+      <div class="error-msg" id="e2">⚠ Codice non valido. Ricontrolla la griglia.</div>
+
+      <div class="success-box" id="ok2">
+        <h3>✅ Codice validato</h3>
+        <p>I numeri 3, 7, 9 compaiono esattamente 3 volte ciascuno. La loro somma è <strong>19</strong>. Il sistema ti riconosce, Agente. La prossima fase è attiva.</p>
+        <button class="success-btn" onclick="go('s3')">Procedi al Livello 3 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ CASO 3 ════════ -->
+  <section class="section" id="s3">
+    <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+    <div class="stamp-top">
+      <span class="stamp-badge">📁 Caso 3 di 5</span>
+      <span class="case-label">Livello Segreto</span>
+    </div>
+    <div class="dossier">
+      <div class="section-header">
+        <h2>La Rete di Associazioni</h2>
+        <p>📁 Dossier #3 — Analisi comportamentale</p>
+      </div>
+      <p class="body-text">Ogni domenica, un soggetto noto agli archivi si reca nello stesso posto. È stato osservato con oggetti ricorrenti. Seleziona <strong>tutti</strong> gli elementi che appartengono alla stessa categoria operativa di: <strong>SPRITZ</strong>.</p>
+
+      <div class="check-group">
+        <div class="check-item" data-value="arancia" onclick="toggleCheck(this)">🍊 Arancia</div>
+        <div class="check-item" data-value="bollicine" onclick="toggleCheck(this)">🫧 Bollicine</div>
+        <div class="check-item" data-value="campo" onclick="toggleCheck(this)">🌾 Campo</div>
+        <div class="check-item" data-value="oliva" onclick="toggleCheck(this)">🫒 Oliva</div>
+        <div class="check-item" data-value="cavallo" onclick="toggleCheck(this)">🐎 Cavallo</div>
+        <div class="check-item" data-value="caffe" onclick="toggleCheck(this)">☕ Caffè</div>
+      </div>
+
+      <div class="input-group" style="margin-top:0">
+        <button class="btn" onclick="check3()" style="width:100%">Verifica →</button>
+      </div>
+      <div class="error-msg" id="e3">⚠ Selezione non corretta. Rianalizza gli elementi.</div>
+
+      <div class="success-box" id="ok3">
+        <h3>✅ Profilo completato</h3>
+        <p>Arancia, bollicine, oliva. Il profilo è chiaro: un bar. Un rituale. Ogni domenica. Le tracce convergono. C'è qualcosa in più — un oggetto legato a quel posto, usato ogni volta. Procedi.</p>
+        <button class="success-btn" onclick="go('s4')">Procedi al Livello 4 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ CASO 4 ════════ -->
+  <section class="section" id="s4">
+    <div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div>
+    <div class="stamp-top">
+      <span class="stamp-badge">📡 Caso 4 di 5</span>
+      <span class="case-label">Livello Critico</span>
+    </div>
+    <div class="dossier">
+      <div class="section-header">
+        <h2>Segnali dall'Entroterra</h2>
+        <p>📡 Trasmissione in chiaro — Origine: ignota</p>
+      </div>
+      <p class="body-text">Un secondo obiettivo è stato identificato. L'agente sul campo ha intercettato questa sequenza di segnali. Ogni simbolo corrisponde a una lettera — ma la chiave è nascosta nel <strong>pattern</strong>.</p>
+
+      <!-- TAVOLA DECODIFICA con simboli NON in ordine leggibile verticalmente -->
+      <table class="cipher-table">
+        <thead><tr><th>Simbolo</th><th>Lettera</th></tr></thead>
+        <tbody>
+          <tr><td>🎶</td><td>C</td></tr>
+          <tr><td>👢</td><td>I</td></tr>
+          <tr><td>🌾</td><td>N</td></tr>
+          <tr><td>🐎</td><td>I</td></tr>
+          <tr><td>🤠</td><td>P</td></tr>
+          <tr><td>🎸</td><td>C</td></tr>
+        </tbody>
+      </table>
+
+      <p class="body-text" style="font-size:0.82rem;color:var(--fade);margin-top:8px;">La tavola mostra le corrispondenze, ma l'ordine da usare è solo quello della sequenza intercettata ↓</p>
+
+      <!-- SEQUENZA INTERCETTATA con ordine mescolato visivamente -->
+      <p class="body-text" style="margin-top:16px;"><strong>Sequenza intercettata:</strong></p>
+      <div class="sequence-display">
+        <div class="seq-cell">🤠</div>
+        <div class="seq-cell">🐎</div>
+        <div class="seq-cell">🎸</div>
+        <div class="seq-cell">🌾</div>
+        <div class="seq-cell">🎶</div>
+        <div class="seq-cell">🎸</div>
+      </div>
+
+      <p class="body-text" style="font-size:0.82rem;color:var(--fade)">Leggi i simboli nell'ordine della sequenza e usa la tavola per decifrare la parola (6 lettere).</p>
+
+      <div class="input-group">
+        <input type="text" id="i4" placeholder="Parola decifrata…" maxlength="10">
+        <button class="btn" onclick="check4()">Verifica →</button>
+      </div>
+      <div class="error-msg" id="e4">⚠ Sequenza non corrisponde. Rileggi i simboli con attenzione.</div>
+
+      <div class="success-box" id="ok4">
+        <h3>✅ Segnale decodificato</h3>
+        <p>Esatto. La parola è <strong>PICNIC</strong>. Il secondo obiettivo è localizzato. Mancano ancora le coordinate geografiche. L'ultimo livello ti darà accesso alla mappa operativa completa.</p>
+        <button class="success-btn" onclick="go('s5')">Accedi alla Fase Finale →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ CASO 5 ════════ -->
+  <section class="section" id="s5">
+    <div class="progress-bar"><div class="progress-fill" style="width:95%"></div></div>
+    <div class="stamp-top">
+      <span class="stamp-badge">📁 Caso 5 di 5</span>
+      <span class="case-label">Missione Finale</span>
+    </div>
+    <div class="dossier">
+      <div class="section-header">
+        <h2>Operazione Territorio Aperto</h2>
+        <p>📁 Dossier finale — Elementi raccolti sul campo</p>
+      </div>
+      <p class="body-text">Prima di consegnare il rapporto, devi identificare il <strong>tema operativo</strong> della seconda missione. Sono stati trovati questi oggetti vicino al luogo dell'operazione:</p>
+
+      <div class="emoji-scatter">
+        <span>🤠</span><span>👢</span><span>🐎</span><span>🎸</span><span>🌾</span><span>🧺</span><span>🟥</span><span>⬜</span>
+      </div>
+
+      <div class="country-theme-badge">🌾 Indizio tematico 🌾</div>
+
+      <p class="body-text">Prato aperto, sole, musica dal vivo, cavalli che galoppano, un cestino pieno di cibo, stivali in polvere, cappello a tesa larga.<br>
+      <strong>Qual è il tema che unisce tutto questo?</strong> Inseriscilo in inglese (una parola).</p>
+
+      <div class="input-group">
+        <input type="text" id="i5" placeholder="Tema (in inglese)…" maxlength="20">
+        <button class="btn btn-country" onclick="check5()">Verifica →</button>
+      </div>
+      <div class="error-msg" id="e5">⚠ Tema non riconosciuto. Osserva meglio gli oggetti.</div>
+
+      <div class="success-box" id="ok5">
+        <h3>✅ Tema confermato: COUNTRY 🤠</h3>
+
+        <div class="qr-block" style="margin-top:20px">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fmaps.app.goo.gl%2FvShciE826NefvAY97%3Fg_st%3Dic&color=1a1008&bgcolor=f5ede0" alt="QR Coordinate Operative">
+          <div class="qr-label">📍 Coordinate operative — solo per uso interno</div>
+        </div>
+
+        <hr class="dashed">
+        <p class="body-text"><strong>Rapporto operativo finale</strong> — scrivi i due regali scoperti:</p>
+        <textarea class="report-area" id="reportText" placeholder="Descrivi qui i due regali trovati durante l'operazione…"></textarea>
+        <div class="input-group" style="margin-top:16px">
+          <button class="btn" style="width:100%" onclick="transmit()">Trasmetti rapporto →</button>
+        </div>
+
+        <div class="transmit-box" id="transmit">
+          <div class="transmit-icon">📡</div>
+          <div style="font-size:0.8rem;letter-spacing:3px;color:var(--fade);margin-bottom:12px">Crittografia in corso…</div>
+          <div class="transmit-icon">✅</div>
+          <h3>Rapporto trasmesso</h3>
+          <p class="body-text" style="margin-top:8px;font-size:0.85rem;color:var(--fade)">Canale sicuro chiuso. Nessuna traccia lasciata. Il Centro Operativo ha ricevuto il dossier.</p>
+          <p class="body-text" style="font-family:'Special Elite',cursive;letter-spacing:2px;color:var(--stamp-red)">Protocollo ITA-26 — Chiusura operazione</p>
+          <button class="success-btn" style="margin-top:16px;background:var(--stamp-red)" onclick="go('sfinal')">Accedi alla rivelazione finale →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ FINALE ════════ -->
+  <section class="section" id="sfinal">
+    <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+    <div class="dossier">
+      <div class="final-section">
+        <div style="font-size:2.5rem;margin-bottom:12px">🃏 🤠 🌾</div>
+        <h1>Hai trovato<br>i tuoi <em>regali</em></h1>
+        <div class="country-ribbon" style="margin:20px 0;border-radius:4px">🎸 Operazione Completata — Protocollo ITA-26 🎸</div>
+      </div>
+
+      <!-- GRATTA E VINCI — REGALO 1 -->
+      <div class="scratch-section">
+        <div class="stamp-badge" style="margin-bottom:16px;display:inline-block">🎁 Regalo #1 — Scopri grattando</div>
+
+        <div class="scratch-hint">
+          <strong>Indizio musicale:</strong> Prima di grattare, ascolta questo brano. Le parole ti diranno tutto quello che devi sapere sul tuo primo regalo. Poi gratta per scoprirlo! 🎵
+        </div>
+
+        <div class="song-clue">
+          <div class="song-icon">🎵</div>
+          <div class="song-meta">
+            <div class="song-title">"Sette Giorni" — Valerio Scanu</div>
+            <div class="song-artist">♪ &nbsp; oppure una tua canzone della domenica preferita</div>
+            <div class="song-hint-text">💡 Pensa a cosa fai ogni domenica… cosa collezioneresti giorno dopo giorno?</div>
+          </div>
+        </div>
+
+        <div class="scratch-wrapper" id="scratchWrapper">
+          <div class="scratch-content" id="scratchContent">
+            <div class="reward-icon">🃏</div>
+            <div class="reward-title">Fidelity Card</div>
+            <div class="reward-sub">Bar Trattoria Italia<br>La tua card per ogni domenica di aperitivo<br>Raccogli punti. Vivi il rituale.</div>
+          </div>
+          <canvas id="scratchCanvas"></canvas>
+        </div>
+        <div class="scratch-label">✦ Gratta con il dito o il mouse ✦</div>
+
+        <div class="scratch-revealed" id="scratchRevealed">
+          <span class="gift-icon">🃏</span>
+          <div class="gift-title">Fidelity Card — Bar Trattoria Italia</div>
+          <p class="gift-desc">La tua card ufficiale per ogni domenica di aperitivo. Raccogli punti. Vivi il rituale.<br>
+          Ogni domenica conta — e questa card è la prova.</p>
+        </div>
+      </div>
+
+      <hr class="dashed">
+
+      <!-- REGALO 2 -->
+      <div class="gift-card" style="margin-top:8px">
+        <span class="gift-icon">🤠🌾🧺</span>
+        <div class="gift-title">Un Picnic a Tema Country</div>
+        <p class="gift-desc">Prato aperto, plaid, chitarra, stivali e un cestino pieno di sorprese. Da organizzare insieme — quando e dove lo decideremo noi. La natura, la musica, il sole e le persone giuste.</p>
+      </div>
+
+      <hr class="dashed">
+
+      <div class="finale-note" style="text-align:center">
+        "Perché i momenti più belli non si comprano,<br>
+        si vivono insieme — e noi vogliamo viverli con te."
+      </div>
+
+      <div style="text-align:center">
+        <div class="heart-row">❤️ 🧡 💛</div>
+        <div class="birthday-stamp">Buon Compleanno, Laura</div>
+
+        <div class="signatures" style="margin-top:28px">
+          <div class="sig"><div class="sig-name">Alexia White</div>Direttrice Operativa</div>
+          <div class="sig"><div class="sig-name">Katerine Blue</div>Analista Senior</div>
+          <div class="sig"><div class="sig-name">Natasha Black</div>Coordinatrice di Campo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /container -->
+
+<script>
+// ── NAV ──
+function go(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) { el.classList.add('active'); window.scrollTo({top:0, behavior:'smooth'}); }
+}
+
+// ── HELPERS ──
+function show(id) { document.getElementById(id).classList.add('show'); }
+function hide(id) { document.getElementById(id).classList.remove('show'); }
+
+// ── CASO 1 ──
+function check1() {
+  const v = document.getElementById('i1').value.trim().toUpperCase();
+  if (v === 'BAR') { show('ok1'); hide('e1'); }
+  else { show('e1'); }
+}
+
+// ── CASO 2 ──
+function check2() {
+  const v = document.getElementById('i2').value.trim();
+  if (v === '19') { show('ok2'); hide('e2'); }
+  else { show('e2'); }
+}
+
+// ── CASO 3 ──
+function toggleCheck(el) {
+  el.classList.toggle('selected');
+}
+function check3() {
+  const selected = [...document.querySelectorAll('.check-item.selected')].map(e => e.dataset.value);
+  const correct = ['arancia','bollicine','oliva'];
+  const ok = correct.every(c => selected.includes(c)) && selected.every(s => correct.includes(s));
+  if (ok) { show('ok3'); hide('e3'); }
+  else { show('e3'); }
+}
+
+// ── CASO 4 ──
+function check4() {
+  const v = document.getElementById('i4').value.trim().toUpperCase();
+  if (v === 'PICNIC') { show('ok4'); hide('e4'); }
+  else { show('e4'); }
+}
+
+// ── CASO 5 ──
+function check5() {
+  const v = document.getElementById('i5').value.trim().toUpperCase();
+  if (v === 'COUNTRY') { show('ok5'); hide('e5'); }
+  else { show('e5'); }
+}
+
+// ── TRASMISSIONE ──
+function transmit() {
+  show('transmit');
+}
+
+// ── SCRATCH CARD ──
+(function initScratch() {
+  const wrapper = document.getElementById('scratchWrapper');
+  const canvas = document.getElementById('scratchCanvas');
+  const content = document.getElementById('scratchContent');
+  const revealed = document.getElementById('scratchRevealed');
+
+  function setup() {
+    const w = wrapper.offsetWidth;
+    const h = 180;
+    wrapper.style.height = h + 'px';
+    content.style.height = h + 'px';
+    canvas.width = w;
+    canvas.height = h;
+
+    const ctx = canvas.getContext('2d');
+    // Draw scratch layer
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, '#8B6914');
+    grad.addColorStop(0.5, '#C9A96E');
+    grad.addColorStop(1, '#6b3a1f');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Draw scratch text
+    ctx.fillStyle = 'rgba(255,255,255,0.25)';
+    ctx.font = 'bold 16px Special Elite, cursive';
+    ctx.textAlign = 'center';
+    ctx.fillText('✦ GRATTA QUI ✦', w/2, h/2 - 8);
+    ctx.font = '13px Courier Prime, monospace';
+    ctx.fillText('Scopri il tuo primo regalo', w/2, h/2 + 14);
+
+    // Add some dots pattern
+    for(let i=0;i<60;i++){
+      ctx.beginPath();
+      ctx.arc(Math.random()*w, Math.random()*h, Math.random()*3+1, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      ctx.fill();
+    }
+
+    ctx.globalCompositeOperation = 'destination-out';
+    return ctx;
+  }
+
+  let ctx = setup();
+  let isDrawing = false;
+  let totalPixels = canvas.width * canvas.height;
+  let scratchedEnough = false;
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    if (e.touches) {
+      return {
+        x: (e.touches[0].clientX - rect.left) * scaleX,
+        y: (e.touches[0].clientY - rect.top) * scaleY
+      };
+    }
+    return {
+      x: (e.clientX - rect.left) * scaleX,
+      y: (e.clientY - rect.top) * scaleY
+    };
+  }
+
+  function scratch(e) {
+    if (!isDrawing) return;
+    const {x, y} = getPos(e);
+    ctx.beginPath();
+    ctx.arc(x, y, 28, 0, Math.PI * 2);
+    ctx.fill();
+    checkReveal();
+  }
+
+  function checkReveal() {
+    if (scratchedEnough) return;
+    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    let cleared = 0;
+    for (let i = 3; i < imgData.data.length; i += 4) {
+      if (imgData.data[i] === 0) cleared++;
+    }
+    if (cleared / totalPixels > 0.45) {
+      scratchedEnough = true;
+      canvas.style.transition = 'opacity 0.6s ease';
+      canvas.style.opacity = '0';
+      setTimeout(() => {
+        wrapper.style.display = 'none';
+        revealed.classList.add('show');
+      }, 700);
+    }
+  }
+
+  canvas.addEventListener('mousedown', e => { isDrawing = true; scratch(e); });
+  canvas.addEventListener('mousemove', scratch);
+  canvas.addEventListener('mouseup', () => isDrawing = false);
+  canvas.addEventListener('mouseleave', () => isDrawing = false);
+  canvas.addEventListener('touchstart', e => { e.preventDefault(); isDrawing = true; scratch(e); }, {passive:false});
+  canvas.addEventListener('touchmove', e => { e.preventDefault(); scratch(e); }, {passive:false});
+  canvas.addEventListener('touchend', () => isDrawing = false);
+
+  window.addEventListener('resize', () => {
+    ctx = setup();
+    scratchedEnough = false;
+    canvas.style.opacity = '1';
+    canvas.style.display = 'block';
+    wrapper.style.display = 'relative';
+    revealed.classList.remove('show');
+  });
+})();
+</script>
+</body>
+</html>
